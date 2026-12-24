@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="494" viewBox="0 0 1000 494" role="img" aria-labelledby="title desc">
+<title id="title">Runspan | Tool concurrency</title>
+<desc id="desc">27 calls, peak 4 concurrent, 45400.0 ms covered, 30600.0 ms parallel.</desc>
+<rect width="1000" height="494" rx="18" fill="#0c1320"/>
+<rect x="38.000" y="27" width="21.000" height="5" rx="2" fill="#51e1b7"/>
+<rect x="43.000" y="36" width="33.000" height="5" rx="2" fill="#51e1b7"/>
+<rect x="48.000" y="45" width="19.000" height="5" rx="2" fill="#51e1b7"/>
+<text x="95" y="49" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="28">Runspan</text>
+<text x="960" y="46" text-anchor="end" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="15">SYNTHETIC SESSION    /    27 CALLS</text>
+<rect x="38.000" y="74" width="922.000" height="1" rx="0" fill="#2a3647"/>
+<text x="38" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Window</text>
+<text x="38" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">48 s</text>
+<text x="229" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Sum of calls</text>
+<text x="229" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">89.1 s</text>
+<text x="420" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Covered</text>
+<text x="420" y="146" text-anchor="start" fill="#51e1b7" font-family="Arial, sans-serif" font-weight="700" font-size="30">45.4 s</text>
+<text x="611" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Parallel</text>
+<text x="611" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">30.6 s</text>
+<text x="802" y="108" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">Uncovered</text>
+<text x="802" y="146" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="700" font-size="30">2.6 s</text>
+<rect x="38.000" y="170" width="922.000" height="1" rx="0" fill="#2a3647"/>
+<rect x="147.000" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="147" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">0 s</text>
+<rect x="263.833" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="264" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">8 s</text>
+<rect x="380.667" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="381" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">16 s</text>
+<rect x="497.500" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="498" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">24 s</text>
+<rect x="614.333" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="614" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">32 s</text>
+<rect x="731.167" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="731" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">40 s</text>
+<rect x="848.000" y="197" width="1.000" height="243" rx="0" fill="#273447"/>
+<text x="848" y="469" text-anchor="middle" fill="#9cacc2" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="14">48 s</text>
+<text x="38" y="232" text-anchor="start" fill="#9cacc2" font-family="Arial, sans-serif" font-weight="500" font-size="17">In flight</text>
+<text x="960" y="232" text-anchor="end" fill="#eff5fb" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">4 peak</text>
+<path d="M147 248 V236 H163.065 V224 H170.367 V236 H179.129 V224 H192.273 V211 H193.733 V224 H202.496 V211 H212.719 V199 H215.640 V211 H231.704 V224 H241.927 V211 H257.992 V224 H269.675 V211 H275.517 V224 H293.042 V211 H300.344 V199 H303.265 V211 H316.408 V224 H322.250 V211 H339.775 V224 H345.617 V211 H349.998 V224 H371.904 V211 H390.890 V224 H396.731 V236 H409.875 V248 H439.083 V236 H459.529 V248 H460.990 V236 H468.292 V224 H482.896 V211 H498.960 V199 H513.565 V211 H534.010 V224 H552.996 V236 H557.377 V224 H566.140 V236 H579.283 V224 H585.125 V211 H588.046 V224 H601.190 V236 H608.492 V236 H617.254 V224 H677.131 V236 H694.656 V224 H725.325 V236 H731.167 V236 H761.835 V248 H769.138 V236 H774.979 V224 H791.044 V236 H848.000 V248 Z" fill="#1a4042"/>
+<path d="M147 248 V236 H163.065 V224 H170.367 V236 H179.129 V224 H192.273 V211 H193.733 V224 H202.496 V211 H212.719 V199 H215.640 V211 H231.704 V224 H241.927 V211 H257.992 V224 H269.675 V211 H275.517 V224 H293.042 V211 H300.344 V199 H303.265 V211 H316.408 V224 H322.250 V211 H339.775 V224 H345.617 V211 H349.998 V224 H371.904 V211 H390.890 V224 H396.731 V236 H409.875 V248 H439.083 V236 H459.529 V248 H460.990 V236 H468.292 V224 H482.896 V211 H498.960 V199 H513.565 V211 H534.010 V224 H552.996 V236 H557.377 V224 H566.140 V236 H579.283 V224 H585.125 V211 H588.046 V224 H601.190 V236 H608.492 V236 H617.254 V224 H677.131 V236 H694.656 V224 H725.325 V236 H731.167 V236 H761.835 V248 H769.138 V236 H774.979 V224 H791.044 V236 H848.000 V248" stroke="#51e1b7" stroke-width="2" fill="none"/>
+<text x="38" y="279" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Read</text>
+<rect x="147.000" y="265" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="147.000" y="265" width="23.367" height="16" rx="4" fill="#88c6ff"/>
+<rect x="179.129" y="265" width="36.510" height="16" rx="4" fill="#88c6ff"/>
+<rect x="241.927" y="265" width="33.590" height="16" rx="4" fill="#88c6ff"/>
+<rect x="322.250" y="265" width="17.525" height="16" rx="4" fill="#88c6ff"/>
+<rect x="371.904" y="265" width="24.827" height="16" rx="4" fill="#88c6ff"/>
+<rect x="498.960" y="265" width="54.035" height="16" rx="4" fill="#88c6ff"/>
+<rect x="585.125" y="265" width="23.367" height="16" rx="4" fill="#88c6ff"/>
+<rect x="694.656" y="265" width="36.510" height="16" rx="4" fill="#88c6ff"/>
+<rect x="774.979" y="265" width="16.065" height="16" rx="4" fill="#88c6ff"/>
+<text x="960" y="279" text-anchor="end" fill="#88c6ff" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">18.2 s</text>
+<text x="38" y="314" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Search</text>
+<rect x="147.000" y="300" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="163.065" y="300" width="30.669" height="16" rx="4" fill="#b4a5ff"/>
+<rect x="202.496" y="300" width="55.496" height="16" rx="4" fill="#b4a5ff"/>
+<rect x="293.042" y="300" width="23.367" height="16" rx="4" fill="#b4a5ff"/>
+<rect x="482.896" y="300" width="51.115" height="16" rx="4" fill="#b4a5ff"/>
+<rect x="579.283" y="300" width="21.906" height="16" rx="4" fill="#b4a5ff"/>
+<text x="960" y="314" text-anchor="end" fill="#b4a5ff" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">12.5 s</text>
+<text x="38" y="349" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Shell</text>
+<rect x="147.000" y="335" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="192.273" y="335" width="39.431" height="16" rx="4" fill="#51e1b7"/>
+<rect x="300.344" y="335" width="109.531" height="16" rx="4" fill="#51e1b7"/>
+<rect x="460.990" y="335" width="52.575" height="16" rx="4" fill="#51e1b7"/>
+<rect x="617.254" y="335" width="108.071" height="16" rx="4" fill="#51e1b7"/>
+<rect x="769.138" y="335" width="78.862" height="16" rx="4" fill="#51e1b7"/>
+<text x="960" y="349" text-anchor="end" fill="#51e1b7" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">26.6 s</text>
+<text x="38" y="384" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Edit</text>
+<rect x="147.000" y="370" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="269.675" y="370" width="33.590" height="16" rx="4" fill="#ffc57e"/>
+<rect x="345.617" y="370" width="45.273" height="16" rx="4" fill="#ffc57e"/>
+<rect x="439.083" y="370" width="20.446" height="16" rx="4" fill="#ffc57e"/>
+<rect x="557.377" y="370" width="30.669" height="16" rx="4" fill="#ffc57e"/>
+<rect x="731.167" y="370" width="30.669" height="16" rx="4" fill="#ffc57e"/>
+<text x="960" y="384" text-anchor="end" fill="#ffc57e" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">11 s</text>
+<text x="38" y="419" text-anchor="start" fill="#eff5fb" font-family="Arial, sans-serif" font-weight="600" font-size="17">Agent</text>
+<rect x="147.000" y="405" width="701.000" height="16" rx="4" fill="#1c2839"/>
+<rect x="212.719" y="405" width="137.279" height="16" rx="4" fill="#ff9db5"/>
+<rect x="468.292" y="405" width="97.848" height="16" rx="4" fill="#ff9db5"/>
+<rect x="608.492" y="405" width="68.640" height="16" rx="4" fill="#ff9db5"/>
+<text x="960" y="419" text-anchor="end" fill="#ff9db5" font-family="DejaVu Sans Mono, monospace" font-weight="500" font-size="16">20.8 s</text>
+</svg>
