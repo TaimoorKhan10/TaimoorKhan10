@@ -32,6 +32,12 @@ Every MCP directory today lists self-reported entries. Nobody runs the servers. 
 
 Python, FastAPI, Firecracker microVMs on Fly Machines, and Postgres, with a client engine calibrated from recorded Claude Code and Cursor traffic. One disposable VM per scan, destroyed after it. Nothing outlives a run.
 
+### Agent testing
+
+I built **[replayd](https://github.com/TaimoorKhan10/replayd)**, a Python SDK and CLI that turns failed agent runs into regression tests. In the [refund example](https://github.com/TaimoorKhan10/replayd#replayd), two agents give the same reply. Only one escalates the payment for review. The test checks the tool call and amount, and a failed case stops the CI job.
+
+[PyPI](https://pypi.org/project/replayd/) · [Grading logic](https://github.com/TaimoorKhan10/replayd/blob/main/replayd/grader.py) · [Test runs](https://github.com/TaimoorKhan10/replayd/actions/workflows/tests.yml)
+
 ### Reach me
 
 <p>
