@@ -1,0 +1,41 @@
+name: Nested JSONL reproduction
+on:
+  push:
+    branches: [main]
+    paths: ['contributions/evals-1881/**', '.github/workflows/nested-jsonl.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: openai/evals
+          ref: 8eac7a7de5215c907fbddc30efdaf316913eccdd
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /evals/data.py
+            /evals/data_test.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - run: python -m pip install blobfile lz4 zstandard 'pydantic>=2,<3' 'pytest>=8,<10'
+      - name: Demonstrate failure on the pinned version and verify the fix
+        working-directory: upstream
+        run: |
+          patch=../contributions/evals-1881/evals-1881.patch
+          git apply --check "$patch"
+          git apply --include=evals/data_test.py "$patch"
+          code=0
+          python -m pytest -q evals/data_test.py::test_nested_jsonl_directories || code=$?
+          test "$code" = 1
+          git apply --include=evals/data.py "$patch"
+          python -m pytest -q evals/data_test.py

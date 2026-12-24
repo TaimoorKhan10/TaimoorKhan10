@@ -1,0 +1,117 @@
+diff --git a/evals/data.py b/evals/data.py
+index 448cd5e..4fa25e0 100644
+--- a/evals/data.py
++++ b/evals/data.py
+@@ -117,6 +117,24 @@ def get_lines(path) -> list[dict]:
+         return f.readlines()
+ 
+ 
++def _jsonl_paths(path: str) -> Iterator[str]:
++    """Accept explicit files and descend into directories without following loops."""
++    if not bf.isdir(path):
++        yield path
++        return
++
++    def walk(directory: str) -> Iterator[str]:
++        for name in bf.listdir(directory):
++            child = bf.join(directory, name)
++            if bf.isdir(child):
++                if not os.path.islink(child):
++                    yield from walk(child)
++            elif name.endswith(".jsonl"):
++                yield child
++
++    yield from walk(path)
++
++
+ def get_jsonl(path: str) -> list[dict]:
+     """
+     Extract json lines from the given path.
+@@ -124,13 +142,7 @@ def get_jsonl(path: str) -> list[dict]:
+ 
+     Return all lines from all jsonl files as a single list.
+     """
+-    if bf.isdir(path):
+-        result = []
+-        for filename in bf.listdir(path):
+-            if filename.endswith(".jsonl"):
+-                result += get_jsonl(os.path.join(path, filename))
+-        return result
+-    return _get_jsonl_file(path)
++    return [row for filename in _jsonl_paths(path) for row in _get_jsonl_file(filename)]
+ 
+ 
+ def get_jsonls(paths: Sequence[str], line_limit=None) -> list[dict]:
+@@ -155,12 +167,8 @@ def iter_jsonls(paths: Union[str, list[str]], line_limit=None) -> Iterator[dict]
+ 
+     def _iter():
+         for path in paths:
+-            if bf.isdir(path):
+-                for filename in bf.listdir(path):
+-                    if filename.endswith(".jsonl"):
+-                        yield from iter_jsonls([os.path.join(path, filename)])
+-            else:
+-                yield from _stream_jsonl_file(path)
++            for filename in _jsonl_paths(path):
++                yield from _stream_jsonl_file(filename)
+ 
+     return itertools.islice(_iter(), line_limit)
+ 
+diff --git a/evals/data_test.py b/evals/data_test.py
+index 2a22d82..38f909c 100644
+--- a/evals/data_test.py
++++ b/evals/data_test.py
+@@ -1,9 +1,10 @@
+ import dataclasses
++import os
+ from typing import Optional, Text
+ 
+ from pydantic import BaseModel
+ 
+-from evals.data import jsondumps
++from evals.data import get_jsonl, iter_jsonls, jsondumps
+ 
+ 
+ class MyPydanticClass(BaseModel):
+@@ -41,3 +42,41 @@ def test_jsondumps():
+         MyDataClass("a", "b", MyPydanticClass(first_name="a", last_name="b")),
+         exclude_keys=["last_name"],
+     )
++
++
++def test_nested_jsonl_directories(tmp_path):
++    nested = tmp_path / "batch" / "part"
++    nested.mkdir(parents=True)
++    for i, directory in enumerate((tmp_path, nested.parent, nested)):
++        (directory / "rows.jsonl").write_text('{"id": %d}\n' % i)
++        (directory / "notes.txt").write_text("not JSON")
++
++    root = str(tmp_path)
++    for rows in (get_jsonl(root), list(iter_jsonls(root))):
++        assert sorted(row["id"] for row in rows) == [0, 1, 2]
++    assert len(list(iter_jsonls(root, line_limit=2))) == 2
++    assert not list(iter_jsonls(root, line_limit=0))
++
++
++def test_explicit_file_and_jsonl_directory(tmp_path):
++    directory = tmp_path / "odd.jsonl"
++    directory.mkdir()
++    (directory / "rows.jsonl").write_text('{"id": 1}\n')
++    explicit = tmp_path / "records.txt"
++    explicit.write_text('{"id": 2}\n')
++
++    assert get_jsonl(str(tmp_path)) == [{"id": 1}]
++    assert list(iter_jsonls([str(tmp_path), str(explicit)])) == [{"id": 1}, {"id": 2}]
++
++
++def test_skip_directory_symlink_cycle(tmp_path):
++    (tmp_path / "rows.jsonl").write_text('{"id": 1}\n')
++    try:
++        os.symlink(tmp_path, tmp_path / "cycle", target_is_directory=True)
++    except (NotImplementedError, OSError):
++        import pytest
++
++        pytest.skip("directory symlinks unavailable")
++
++    assert get_jsonl(str(tmp_path)) == [{"id": 1}]
++    assert list(iter_jsonls(str(tmp_path))) == [{"id": 1}]
