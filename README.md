@@ -1,51 +1,31 @@
-<div align="center">
+# Taimoor Khan
 
-<a href="https://usethrone.dev">
-  <img src="https://usethrone.dev/assets/og-image.png" alt="Throne: paste an MCP server, get the verdict" width="760"/>
-</a>
+I build tools for testing AI agents, retrieval systems and MCP servers. I work on [Throne](https://github.com/usethrone/throne-ci) and maintain [replayd](https://github.com/TaimoorKhan10/replayd).
 
-<p>
-  <a href="https://usethrone.dev"><img src="https://img.shields.io/badge/Building-Throne-1F9D55?style=flat-square&logo=icloud&logoColor=white"/></a>
-  &nbsp;
-  <a href="https://github.com/marketplace/actions/throne-mcp-gate"><img src="https://img.shields.io/badge/Marketplace-Throne%20MCP%20Gate-0E0E10?style=flat-square&logo=github&logoColor=white"/></a>
-  &nbsp;
-  <img src="https://komarev.com/ghpvc/?username=TaimoorKhan10&style=flat-square&color=1F9D55&label=Profile+Views" />
-</p>
+## Would you catch this refund bug?
 
-</div>
+Two agents give the customer the same reply. One skips a policy check and refunds ten times the amount. I built **replayd** to make that difference visible in code review.
 
----
+[![A simulated refund changes from $120 to $1,200 after a policy check disappears. Open the replayd demo.](https://raw.githubusercontent.com/TaimoorKhan10/replayd/main/assets/refund-diff.svg)](https://github.com/TaimoorKhan10/replayd#try-a-trace-diff)
 
-## Hi, I'm Taimoor
+Try it locally with Python 3.10+. The demo uses synthetic data and needs no API key.
 
-I'm building **[Throne](https://usethrone.dev)**, the release gate for MCP servers.
+```bash
+git clone https://github.com/TaimoorKhan10/replayd.git
+cd replayd
+python -m replayd diff --demo
+```
 
-Every MCP directory today lists self-reported entries. Nobody runs the servers. Throne does: it executes each server in a disposable microVM, tests it against real client behaviour (Claude Code and Cursor), scans the source for security issues, and publishes the evidence. It is the first MCP registry where every verdict is backed by a real execution.
+[Compare your own traces](https://github.com/TaimoorKhan10/replayd#compare-your-own-traces) · [Turn a failure into a test](https://github.com/TaimoorKhan10/replayd#turn-a-failure-into-a-test) · [View CI](https://github.com/TaimoorKhan10/replayd/actions/workflows/tests.yml)
 
-### What I'm building
+## More things I test
 
-- 🏰 **[usethrone.dev](https://usethrone.dev)** is the MCP registry of record. Every scanned server gets a public evidence page with its verdict, the full protocol run, and the security review.
-- ⚙️ **[usethrone/throne-ci](https://github.com/usethrone/throne-ci)** is a GitHub Action that runs the full scan on every pull request and blocks merges that would break real clients.
-- 🛡️ Two independent verdicts per server: client compatibility and a static security review. They are never mixed into one number.
+| What can go wrong? | Try it |
+| --- | --- |
+| A retriever drops the right policy while average recall stays at 75%. | [Compare individual queries](https://github.com/TaimoorKhan10/Enterprise-RAG-Framework#reproduce-a-hidden-regression) |
+| A successful agent run hides a two-second timeout and retry. | [Render an SVG trace card](https://github.com/TaimoorKhan10/agentops-control-tower#make-a-trace-card) |
+| An MCP server passes a local check but breaks with a client. | [Run Throne MCP Gate in GitHub Actions](https://github.com/usethrone/throne-ci#quickstart) |
 
-### How it is built
+At **Throne**, we run each server in a disposable Firecracker microVM. We test protocol behavior against recorded Claude Code and Cursor interactions and report compatibility separately from the static security review.
 
-Python, FastAPI, Firecracker microVMs on Fly Machines, and Postgres, with a client engine calibrated from recorded Claude Code and Cursor traffic. One disposable VM per scan, destroyed after it. Nothing outlives a run.
-
-### Agent testing
-
-I built **[replayd](https://github.com/TaimoorKhan10/replayd)**, a Python SDK and CLI that turns failed agent runs into regression tests. In the [refund example](https://github.com/TaimoorKhan10/replayd#replayd), two agents give the same reply. Only one escalates the payment for review. The test checks the tool call and amount, and a failed case stops the CI job.
-
-[PyPI](https://pypi.org/project/replayd/) · [Grading logic](https://github.com/TaimoorKhan10/replayd/blob/main/replayd/grader.py) · [Test runs](https://github.com/TaimoorKhan10/replayd/actions/workflows/tests.yml)
-
-### Reach me
-
-<p>
-  <a href="https://usethrone.dev"><img src="https://img.shields.io/badge/usethrone.dev-1F9D55?style=for-the-badge&logo=icloud&logoColor=white"/></a>
-  &nbsp;
-  <a href="mailto:hello@usethrone.dev"><img src="https://img.shields.io/badge/hello@usethrone.dev-0E0E10?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-  &nbsp;
-  <a href="https://linkedin.com/in/taimoor-khan-87501226a"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-</p>
-
-<sub>Previously: machine learning and LLM systems engineering. Now all in on Throne.</sub>
+[Throne](https://usethrone.dev) · [GitHub Marketplace](https://github.com/marketplace/actions/throne-mcp-gate) · [LinkedIn](https://linkedin.com/in/taimoor-khan-87501226a) · [Email](mailto:hello@usethrone.dev)
