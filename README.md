@@ -23,6 +23,16 @@ In this synthetic run, shell commands span **26.6 seconds**. They run alone for 
 | [Throne MCP Gate](https://github.com/usethrone/throne-ci) | Test servers in disposable Firecracker microVMs against recorded Claude Code and Cursor interactions. | [Marketplace](https://github.com/marketplace/actions/throne-mcp-gate) |
 | [MLOps Forge](https://github.com/TaimoorKhan10/MLOps-Forge) | Detect entities shared between training and test sets even when every row ID is unique. | [Leakage example](https://github.com/TaimoorKhan10/MLOps-Forge#try-the-example) |
 
+## Small tools for AI pipelines
+
+These Python CLIs run locally. [All three passed on Python 3.10 and 3.13](https://github.com/TaimoorKhan10/TaimoorKhan10/actions/runs/51673856753).
+
+- [Toolweigh](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/projects/toolweigh) selects MCP tools under a byte budget. In the sample workload, two tools cover 87 of 100 calls in 234 bytes.
+- [MCP Recheck](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/projects/mcp-recheck) shows which recorded calls a proposed schema change would break.
+- [QuoteAnchor](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/projects/quoteanchor) checks citations after a document edit. It moves a quote only when exactly one match remains.
+
 ## Engineering notes
+
+[When an evaluation silently skips data](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/contributions/evals-1881) reproduces an OpenAI Evals issue where a reader loads one of three examples from nested folders. The [regression check](https://github.com/TaimoorKhan10/TaimoorKhan10/actions/runs/51673268716) demonstrates the failure and tests the proposed fix.
 
 [How to evaluate a coding agent](https://github.com/TaimoorKhan10/TaimoorKhan10/blob/main/SYSTEMS.md) covers six experiments, from testing a retry after a lost response to finding out whether a grader notices a skipped test.
