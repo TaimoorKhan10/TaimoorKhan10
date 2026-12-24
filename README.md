@@ -1,31 +1,28 @@
 # Taimoor Khan
 
-I build tools for testing AI agents, retrieval systems and MCP servers. I work on [Throne](https://github.com/usethrone/throne-ci) and maintain [replayd](https://github.com/TaimoorKhan10/replayd).
+I build developer tools for testing AI agents and the systems they call. At [Throne](https://usethrone.dev), I work on MCP server compatibility. My open-source work covers execution traces, regression testing and retrieval quality.
 
-## Would you catch this refund bug?
+[Throne MCP Gate](https://github.com/usethrone/throne-ci) · [Engineering notes](https://github.com/TaimoorKhan10/TaimoorKhan10/blob/main/SYSTEMS.md) · [LinkedIn](https://linkedin.com/in/taimoor-khan-87501226a) · [Email](mailto:hello@usethrone.dev)
 
-Two agents give the customer the same reply. One skips a policy check and refunds ten times the amount. I built **replayd** to make that difference visible in code review.
+## Runspan
 
-[![A simulated refund changes from $120 to $1,200 after a policy check disappears. Open the replayd demo.](https://raw.githubusercontent.com/TaimoorKhan10/replayd/main/assets/refund-diff.svg)](https://github.com/TaimoorKhan10/replayd#try-a-trace-diff)
+An offline profiler for Codex and Claude Code. It pairs tool calls with results, measures concurrency and checks timing regressions in CI.
 
-Try it locally with Python 3.10+. The demo uses synthetic data and needs no API key.
+[![Synthetic Runspan timeline showing 10 seconds covered, 4 seconds of concurrency and a 2-second gap](https://raw.githubusercontent.com/TaimoorKhan10/agentops-control-tower/master/runspan/example.svg)](https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan)
 
-```bash
-git clone https://github.com/TaimoorKhan10/replayd.git
-cd replayd
-python -m replayd diff --demo
-```
+In this synthetic session, six calls sum to 15 seconds. Counting overlapping intervals once puts tool activity at **10 of the 12 seconds**. The remaining two seconds have no recorded tool activity.
 
-[Compare your own traces](https://github.com/TaimoorKhan10/replayd#compare-your-own-traces) · [Turn a failure into a test](https://github.com/TaimoorKhan10/replayd#turn-a-failure-into-a-test) · [View CI](https://github.com/TaimoorKhan10/replayd/actions/workflows/tests.yml)
+[Run it locally](https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan#try-it) · [Read the algorithm](https://github.com/TaimoorKhan10/agentops-control-tower/blob/master/runspan/core.py) · [Inspect the tests](https://github.com/TaimoorKhan10/agentops-control-tower/blob/master/tests/test_runspan.py)
 
-## More things I test
+## Selected work
 
-| What can go wrong? | Try it |
+| Project | What it checks |
 | --- | --- |
-| A retriever drops the right policy while average recall stays at 75%. | [Compare individual queries](https://github.com/TaimoorKhan10/Enterprise-RAG-Framework#reproduce-a-hidden-regression) |
-| A successful agent run hides a two-second timeout and retry. | [Render an SVG trace card](https://github.com/TaimoorKhan10/agentops-control-tower#make-a-trace-card) |
-| An MCP server passes a local check but breaks with a client. | [Run Throne MCP Gate in GitHub Actions](https://github.com/usethrone/throne-ci#quickstart) |
+| [Throne MCP Gate](https://github.com/usethrone/throne-ci) | Runs an MCP server in a disposable Firecracker microVM and tests its behavior against recorded Claude Code and Cursor interactions. |
+| [replayd](https://github.com/TaimoorKhan10/replayd#choose-what-to-check) | Replays saved failures against a new agent and checks tool arguments, forbidden actions and call order. |
+| [Retrieval evaluation](https://github.com/TaimoorKhan10/Enterprise-RAG-Framework#reproduce-a-hidden-regression) | Finds individual queries that lose relevant documents even when recall, MRR and nDCG stay flat. |
+| [MLOps Forge](https://github.com/TaimoorKhan10/MLOps-Forge#try-the-example) | Detects entities shared between training and test data even when every row ID is unique. |
 
-At **Throne**, we run each server in a disposable Firecracker microVM. We test protocol behavior against recorded Claude Code and Cursor interactions and report compatibility separately from the static security review.
+## Engineering notes
 
-[Throne](https://usethrone.dev) · [GitHub Marketplace](https://github.com/marketplace/actions/throne-mcp-gate) · [LinkedIn](https://linkedin.com/in/taimoor-khan-87501226a) · [Email](mailto:hello@usethrone.dev)
+[How to evaluate a coding agent](https://github.com/TaimoorKhan10/TaimoorKhan10/blob/main/SYSTEMS.md) covers six experiments, from testing a retry after a lost response to finding out whether a grader notices a skipped test.
