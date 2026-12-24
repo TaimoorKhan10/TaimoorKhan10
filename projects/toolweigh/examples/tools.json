@@ -1,0 +1,6 @@
+{"tools":[
+  {"name":"deploy","description":"Publish a reviewed revision to a selected development environment and return its release number.","inputSchema":{"type":"object","properties":{"revision":{"type":"string"},"environment":{"enum":["preview","test"]}},"required":["revision","environment"]}},
+  {"name":"search","description":"Find files.","inputSchema":{"type":"object","properties":{"query":{"type":"string"}}}},
+  {"name":"read","description":"Read a file.","inputSchema":{"type":"object","properties":{"path":{"type":"string"}}}},
+  {"name":"status","description":"Show job status.","inputSchema":{"type":"object"}}
+]}

@@ -1,0 +1,5 @@
+{"id": "1", "doc": "api", "start": 0, "end": 9, "quote": "Use POST."}
+{"id": "2", "doc": "api", "start": 26, "end": 37, "quote": "Retry once."}
+{"id": "3", "doc": "api", "start": 10, "end": 25, "quote": "Timeout is 30s."}
+{"id": "4", "doc": "guide", "start": 0, "end": 17, "quote": "Follow redirects."}
+{"id": "5", "doc": "v1", "start": 0, "end": 11, "quote": "Legacy API."}

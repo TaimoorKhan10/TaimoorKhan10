@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"q":"index"}}}
+{"name":"search","arguments":{"q":"index","limit":2}}
+{"name":"status","arguments":{}}
+{"name":"search","arguments":{"q":5}}

@@ -1,0 +1,4 @@
+{"result":{"tools":[
+  {"name":"search","inputSchema":{"type":"object","properties":{"q":{"type":"string"},"limit":{"type":"integer","minimum":1}},"required":["q","limit"],"additionalProperties":false}},
+  {"name":"health","inputSchema":{"type":"object"}}
+]}}

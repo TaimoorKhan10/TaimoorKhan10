@@ -1,0 +1,4 @@
+{"tools":[
+  {"name":"search","inputSchema":{"type":"object","properties":{"q":{"type":"string"}},"required":["q"],"additionalProperties":false}},
+  {"name":"status","inputSchema":{"type":"object"}}
+]}
