@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 6
     strategy:
       matrix:
-        project: [toolweigh, quoteanchor, mcp-recheck]
+        project: [toolweigh, quoteanchor, mcp-recheck, rankprobe]
         python: ['3.10','3.13']
     defaults:
       run:
