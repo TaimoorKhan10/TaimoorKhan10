@@ -4,13 +4,13 @@ I build tools for evaluating search systems and tracing AI agents. At [Throne](h
 
 [Engineering notes](https://github.com/TaimoorKhan10/TaimoorKhan10/blob/main/SYSTEMS.md) · [LinkedIn](https://linkedin.com/in/taimoor-khan-87501226a) · [Email](mailto:hello@usethrone.dev)
 
-### [Rankprobe](https://github.com/TaimoorKhan10/rankprobe)
+### [RepoMetro](https://github.com/TaimoorKhan10/repometro)
 
-I removed one topic from a NIST retrieval run. The reported score went **up** when averaged over the remaining topics and **down** when I kept the original set of queries.
+I turned Flask’s 220 source distribution paths into eight subway lines. Pick a station to browse the files or turn your own repo into a poster.
 
-[![Rankprobe compares a NIST run before and after removing topic 303.](https://raw.githubusercontent.com/TaimoorKhan10/rankprobe/main/benchmark/ranks.svg)](https://rankprobe.publicmug1.chatgpt.site)
+[![Flask as a subway map](https://raw.githubusercontent.com/TaimoorKhan10/repometro/main/flask.svg)](https://repometro.publicmug1.chatgpt.site/)
 
-[Try the audit in your browser](https://rankprobe.publicmug1.chatgpt.site) · [Source and installation](https://github.com/TaimoorKhan10/rankprobe) · [Reproduce the results](https://github.com/TaimoorKhan10/rankprobe/tree/main/benchmark)
+[Map your repo](https://repometro.publicmug1.chatgpt.site/) · [React at night](https://repometro.publicmug1.chatgpt.site/?repo=facebook/react&theme=Night) · [Put a map in your README](https://github.com/TaimoorKhan10/repometro#add-a-map-to-your-readme)
 
 ### [BEIR · Pull request #241](https://github.com/beir-cellar/beir/pull/241)
 
