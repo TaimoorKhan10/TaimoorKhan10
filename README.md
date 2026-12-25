@@ -12,6 +12,10 @@ I turned Flask’s 220 source distribution paths into eight subway lines. Pick a
 
 [Map your repo](https://repometro.publicmug1.chatgpt.site/) · [React at night](https://repometro.publicmug1.chatgpt.site/?repo=facebook/react&theme=Night) · [Put a map in your README](https://github.com/TaimoorKhan10/repometro#add-a-map-to-your-readme)
 
+### [GitSpool](https://github.com/TaimoorKhan10/gitspool)
+
+[Replay 40 Flask commits](https://gitspool.publicmug1.chatgpt.site/) and jump to the changes that linked two files. [Generate a standalone HTML replay](https://github.com/TaimoorKhan10/gitspool#make-your-own) for any local Git repo.
+
 ### [BEIR · Pull request #241](https://github.com/beir-cellar/beir/pull/241)
 
 An [issue about custom metrics](https://github.com/beir-cellar/beir/issues/239) led me to test BEIR’s standard evaluator. Asking for rank one twice changed all four scores. Two queries hid the error completely.
