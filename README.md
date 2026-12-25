@@ -4,7 +4,13 @@ I build tools for evaluating search systems and tracing AI agents. At [Throne](h
 
 [Engineering notes](https://github.com/TaimoorKhan10/TaimoorKhan10/blob/main/SYSTEMS.md) · [LinkedIn](https://linkedin.com/in/taimoor-khan-87501226a) · [Email](mailto:hello@usethrone.dev)
 
-[![How a perfect ranking scored 0.2. Explore the measured effect of a repeated cutoff on BEIR.](https://raw.githubusercontent.com/TaimoorKhan10/TaimoorKhan10/main/cutoff.svg)](https://runspan.publicmug1.chatgpt.site/cutoff.html)
+### [Rankprobe](https://github.com/TaimoorKhan10/rankprobe)
+
+I removed one topic from a NIST retrieval run. The reported score went **up** when averaged over the remaining topics and **down** when I kept the original set of queries.
+
+[![Rankprobe compares a NIST run before and after removing topic 303.](https://raw.githubusercontent.com/TaimoorKhan10/rankprobe/main/benchmark/ranks.svg)](https://rankprobe.publicmug1.chatgpt.site)
+
+[Try the audit in your browser](https://rankprobe.publicmug1.chatgpt.site) · [Source and installation](https://github.com/TaimoorKhan10/rankprobe) · [Reproduce the results](https://github.com/TaimoorKhan10/rankprobe/tree/main/benchmark)
 
 ### [BEIR · Pull request #241](https://github.com/beir-cellar/beir/pull/241)
 
@@ -12,13 +18,13 @@ An [issue about custom metrics](https://github.com/beir-cellar/beir/issues/239) 
 
 I ran **897 synthetic cases** before and after my proposed fix. All 7,176 patched scores matched the expected values within rounding.
 
-[Explore the results](https://runspan.publicmug1.chatgpt.site/cutoff.html) · [Reproduce the experiment](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/contributions/beir-241) · [Test your evaluator with Rankprobe](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/projects/rankprobe)
+[Explore the results](https://runspan.publicmug1.chatgpt.site/cutoff.html) · [Reproduce the experiment](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/contributions/beir-241) · [Test your evaluator with Rankprobe](https://github.com/TaimoorKhan10/rankprobe)
 
 ### Tools
 
 | Project | What you can try |
 | --- | --- |
-| [Rankprobe](https://github.com/TaimoorKhan10/TaimoorKhan10/tree/main/projects/rankprobe) | Run 48 consistency checks against a Python retrieval evaluator. |
+| [Rankprobe](https://github.com/TaimoorKhan10/rankprobe) | Run 48 consistency checks against a Python retrieval evaluator. |
 | [Runspan](https://github.com/TaimoorKhan10/agentops-control-tower/tree/master/runspan) | [Inspect a session](https://runspan.publicmug1.chatgpt.site/) and separate time spent waiting on one tool from time shared across calls. |
 | [Rankshift](https://github.com/TaimoorKhan10/Enterprise-RAG-Framework/tree/master/rankshift) | [Find lost evidence](https://runspan.publicmug1.chatgpt.site/rankshift.html) in a search update whose average scores stayed flat. |
 | [replayd](https://github.com/TaimoorKhan10/replayd) | [Trace a duplicate write](https://runspan.publicmug1.chatgpt.site/flight.html) behind two identical success messages. |
