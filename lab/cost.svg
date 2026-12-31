@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img">
+<title>What stronger recency costs</title>
+<rect width="920" height="500" fill="#f8fafc" rx="14"/>
+<g font-family="Arial, sans-serif"><text x="38" y="52" fill="#15253c" text-anchor="start" font-weight="700" font-size="32">What stronger recency costs</text>
+<text x="38" y="88" fill="#455873" text-anchor="start" font-weight="400" font-size="21">Single write, no conflict. Accuracy by position of the requested record.</text>
+<rect x="40" y="123" width="20" height="20" fill="#007363"/>
+<text x="72" y="141" fill="#007363" text-anchor="start" font-weight="700" font-size="21">Learned bias</text>
+<rect x="315" y="123" width="20" height="20" fill="#b63d1c"/>
+<text x="347" y="141" fill="#b63d1c" text-anchor="start" font-weight="700" font-size="21">Doubled bias</text>
+<rect x="51" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="79" y="326.47" width="24" height="69.53" fill="#b63d1c"/>
+<text x="77" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">34.8%</text>
+<text x="77" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">1</text>
+<rect x="160" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="188" y="235.75" width="24" height="160.25" fill="#b63d1c"/>
+<text x="186" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">80.1%</text>
+<text x="186" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">2</text>
+<rect x="269" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="297" y="201.57" width="24" height="194.43" fill="#b63d1c"/>
+<text x="295" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">97.2%</text>
+<text x="295" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">3</text>
+<rect x="378" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="406" y="196.39" width="24" height="199.61" fill="#b63d1c"/>
+<text x="404" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">99.8%</text>
+<text x="404" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">4</text>
+<rect x="487" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="515" y="196.0" width="24" height="200.0" fill="#b63d1c"/>
+<text x="513" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">100.0%</text>
+<text x="513" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">5</text>
+<rect x="596" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="624" y="196.0" width="24" height="200.0" fill="#b63d1c"/>
+<text x="622" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">100.0%</text>
+<text x="622" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">6</text>
+<rect x="705" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="733" y="196.0" width="24" height="200.0" fill="#b63d1c"/>
+<text x="731" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">100.0%</text>
+<text x="731" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">7</text>
+<rect x="814" y="196.0" width="24" height="200.0" fill="#007363"/>
+<rect x="842" y="196.0" width="24" height="200.0" fill="#b63d1c"/>
+<text x="840" y="177" fill="#b63d1c" text-anchor="middle" font-weight="700" font-size="19">100.0%</text>
+<text x="840" y="429" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">8</text>
+<path d="M36 396L883 396" stroke="#d6deea" stroke-width="1"/>
+<text x="460" y="469" fill="#15253c" text-anchor="middle" font-weight="400" font-size="21">Position in the eight-record history</text></g>
+</svg>

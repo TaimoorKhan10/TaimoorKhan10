@@ -1,19 +1,19 @@
-[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · **Notes** · [Bookshelf](BOOKSHELF.md) · [Internet finds](FINDS.md)
+[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · **Research notes** · [Bookshelf](BOOKSHELF.md) · [The Index](FINDS.md)
 
-# Notes
+# Research notes
 
-### [The second time someone uses your product](notes/second-use.md)
+## Model internals
 
-A team says they use a tool every week. One person still has to remind them. A small experiment for separating habit from a helpful founder.
+[**Why the largest attention weight lost**](notes/values.md)<br>
+One wrong prediction, accounted for token by token. Swapping the final layer’s weights and value vectors separately puts the explanation to a test.
 
-### [Who gets the assist?](notes/identity.md)
+[**When the oldest record is still correct**](notes/recency.md)<br>
+Doubling a learned distance bias almost fixes the overwrite test. It also breaks a much easier lookup at the start of the sequence.
 
-Two tracking algorithms watch the same football match. One gives the assist to number 7, the other to number 11. Both got every position right.
+## Evaluation
 
-### [When a search result disappears and every score stays flat](experiments/search-evidence.md)
+[**When a search result disappears and every score stays flat**](experiments/search-evidence.md)<br>
+A two-letter country code disappears from a BM25 index. Recall, reciprocal rank and nDCG all miss the change. A two-document reproduction.
 
-One setting drops a two-letter country code. A reproducible example with two documents and three perfectly flat metrics.
-
-### [How to evaluate a coding agent](SYSTEMS.md)
-
-Six experiments, from finding the right file to recovering from a lost response. Includes a reading guide and a list of what to keep from each run.
+[**How to evaluate a coding agent**](SYSTEMS.md)<br>
+Six experiments covering file selection, tool use and recovery. Each one specifies what to hold fixed and which evidence to save.

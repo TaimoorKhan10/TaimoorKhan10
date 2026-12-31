@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 630" width="920" height="630" role="img">
+<title>Accuracy on the final write</title>
+<rect width="920" height="630" fill="#f8fafc" rx="14"/>
+<g font-family="Arial, sans-serif"><text x="38" y="52" fill="#15253c" text-anchor="start" font-weight="700" font-size="32">Accuracy on the final write</text>
+<text x="38" y="88" fill="#455873" text-anchor="start" font-weight="400" font-size="21">Eight seeds per point. Vertical lines span the lowest to highest seed.</text>
+<path d="M42 132L77 132" stroke="#b63d1c" stroke-width="5"/>
+<text x="90" y="139" fill="#b63d1c" text-anchor="start" font-weight="700" font-size="22">Trained on one overwrite</text>
+<path d="M417 132L452 132" stroke="#007363" stroke-width="5"/>
+<text x="465" y="139" fill="#007363" text-anchor="start" font-weight="700" font-size="22">Trained with stale copies</text>
+<path d="M107 518.0L855 518.0" stroke="#d6deea" stroke-width="1"/>
+<text x="88" y="525.0" fill="#455873" text-anchor="end" font-weight="400" font-size="20">0%</text>
+<path d="M107 437.0L855 437.0" stroke="#d6deea" stroke-width="1"/>
+<text x="88" y="444.0" fill="#455873" text-anchor="end" font-weight="400" font-size="20">25%</text>
+<path d="M107 356.0L855 356.0" stroke="#d6deea" stroke-width="1"/>
+<text x="88" y="363.0" fill="#455873" text-anchor="end" font-weight="400" font-size="20">50%</text>
+<path d="M107 275.0L855 275.0" stroke="#d6deea" stroke-width="1"/>
+<text x="88" y="282.0" fill="#455873" text-anchor="end" font-weight="400" font-size="20">75%</text>
+<path d="M107 194.0L855 194.0" stroke="#d6deea" stroke-width="1"/>
+<text x="88" y="201.0" fill="#455873" text-anchor="end" font-weight="400" font-size="20">100%</text>
+<text x="134" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">1</text>
+<text x="250" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">2</text>
+<text x="366" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">3</text>
+<text x="482" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">4</text>
+<text x="598" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">5</text>
+<text x="714" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">6</text>
+<text x="830" y="555" fill="#15253c" text-anchor="middle" font-weight="700" font-size="21">7</text>
+<path d="M139 228.17L139 194.0" stroke="#007363" stroke-width="2"/>
+<path d="M255 220.58L255 195.27" stroke="#007363" stroke-width="2"/>
+<path d="M371 248.42L371 195.27" stroke="#007363" stroke-width="2"/>
+<path d="M487 264.88L487 194.0" stroke="#007363" stroke-width="2"/>
+<path d="M603 278.8L603 194.0" stroke="#007363" stroke-width="2"/>
+<path d="M719 276.27L719 194.0" stroke="#007363" stroke-width="2"/>
+<path d="M835 283.86L835 194.0" stroke="#007363" stroke-width="2"/>
+<text x="853" y="220.57" fill="#007363" text-anchor="start" font-weight="700" font-size="22">93.7%</text>
+<polyline points="139,202.86 255,203.18 371,206.5 487,210.45 603,212.83 719,213.3 835,214.57" fill="none" stroke="#007363" stroke-width="4"/>
+<circle cx="139" cy="202.86" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="255" cy="203.18" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="371" cy="206.5" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="487" cy="210.45" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="603" cy="212.83" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="719" cy="213.3" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<circle cx="835" cy="214.57" r="7" fill="#007363" stroke="white" stroke-width="2"/>
+<path d="M129 195.27L129 194.0" stroke="#b63d1c" stroke-width="2"/>
+<path d="M245 228.17L245 197.8" stroke="#b63d1c" stroke-width="2"/>
+<path d="M361 420.55L361 295.25" stroke="#b63d1c" stroke-width="2"/>
+<text x="379" y="381.78" fill="#b63d1c" text-anchor="start" font-weight="700" font-size="22">43.9%</text>
+<path d="M477 512.94L477 454.72" stroke="#b63d1c" stroke-width="2"/>
+<path d="M593 518.0L593 492.69" stroke="#b63d1c" stroke-width="2"/>
+<path d="M709 518.0L709 502.81" stroke="#b63d1c" stroke-width="2"/>
+<path d="M825 518.0L825 505.34" stroke="#b63d1c" stroke-width="2"/>
+<text x="843" y="520.84" fill="#b63d1c" text-anchor="start" font-weight="700" font-size="22">1.0%</text>
+<polyline points="129,194.16 245,210.14 361,375.78 477,489.05 593,509.3 709,513.73 825,514.84" fill="none" stroke="#b63d1c" stroke-width="4"/>
+<circle cx="129" cy="194.16" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="245" cy="210.14" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="361" cy="375.78" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="477" cy="489.05" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="593" cy="509.3" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="709" cy="513.73" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<circle cx="825" cy="514.84" r="7" fill="#b63d1c" stroke="white" stroke-width="2"/>
+<text x="480" y="597" fill="#15253c" text-anchor="middle" font-weight="400" font-size="22">Identical stale writes immediately before the update</text></g>
+</svg>

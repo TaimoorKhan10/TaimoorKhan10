@@ -49,9 +49,9 @@
 </g></g>
 <g transform="translate(654 43)"><rect width="273" height="73" rx="6" fill="#c9d593"/><rect width="273" height="73" rx="6" fill="url(#cloth)"/>
 <path d="M12 0v73M16 0v73M259 0v73" stroke="#22282b" opacity=".55" fill="none"/>
-<text font-family="Georgia,serif" font-size="31" font-weight="bold" fill="#22282b" x="31" y="46.5">Gallwey</text>
+<text font-family="Georgia,serif" font-size="31" font-weight="bold" fill="#22282b" x="31" y="46.5">Szeliski</text>
 <g transform="translate(224 36.5)" stroke="#22282b" stroke-width="2" fill="none">
-<circle r="18"/><path d="M-15 -10 Q0 0 -15 10M15 -10Q0 0 15 10"/>
+<rect x="-19" y="-14" width="38" height="28" rx="3"/><circle r="9"/><circle r="3"/>
 </g></g>
 <g transform="translate(641 116)"><rect width="292" height="108" rx="6" fill="#213f61"/><rect width="292" height="108" rx="6" fill="url(#cloth)"/>
 <path d="M12 0v108M16 0v108M278 0v108" stroke="#fbf3df" opacity=".55" fill="none"/>

@@ -1,46 +1,53 @@
-[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · [Notes](NOTES.md) · [Bookshelf](BOOKSHELF.md) · **Internet finds**
+[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · [Research notes](NOTES.md) · [Bookshelf](BOOKSHELF.md) · **The Index**
 
-# Internet finds
+# The Index
 
-## Start in Pakistan
+## What counts as remembering?
 
-[**A pilot’s map of the Khyber Pass, 1950**](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~279004~90052057%3AWorld-Aeronautical-Chart--Khyber-Pa)<br>
-Find Peshawar, then follow the terrain west. Imagine trying to pick out the pass from a cockpit. From the David Rumsey Map Collection.
+[**Zoology**](https://arxiv.org/abs/2312.04927) · Arora et al.<br>
+Start at multi-query associative recall. A dictionary fits in the input. How many bindings have to survive until the questions arrive? The [overwrite experiment](lab/README.md) goes in a different direction. It asks one question and lets the same key change meaning.
 
-[**The Karakoram from above**](https://science.nasa.gov/earth/earth-observatory/karakoram-range-pakistan-515/)<br>
-Follow the Baltoro Glacier upstream. At this scale it’s surprisingly easy to mistake a river of ice for a road. NASA Earth Observatory.
+[**Lost in the Middle**](https://arxiv.org/abs/2307.03172) · Liu et al.<br>
+Find the plot that moves the relevant document through a fixed context. Imagine an evaluation set where the author always appends the evidence last. Which part of that curve would make it into the report?
 
-[**Radio Garden**](https://radio.garden/)<br>
-Start with a station close to home. Spin the globe until you hear a language you don’t recognize. Stay through the first local advert.
+[**RULER**](https://arxiv.org/abs/2404.06654) · Hsieh et al.<br>
+Compare retrieving several values for one key with following a chain of variable assignments. Both can fit in the same context window. Only one requires the first lookup to tell you what to look up next.
 
-## A camera, a clock and a calendar
+## What did a head contribute?
 
-[**Chronophoto**](https://www.chronophoto.app/)<br>
-Guess the year of a photograph. Try a round where you ignore the cars and go entirely by the lettering on shop signs.
+[**A Mathematical Framework for Transformer Circuits**](https://transformer-circuits.pub/2021/framework/index.html) · Elhage et al.<br>
+Look for the QK and OV circuits. The first determines where information comes from. The second determines what the head writes. Try predicting which output token will gain from a large attention weight using the QK circuit alone.
 
-[**Cameras and Lenses**](https://ciechanow.ski/cameras-and-lenses/)<br>
-Bartosz Ciechanowski lets you take a camera apart in the browser. Follow the light from a single point in the scene to the sensor.
+[**In-context Learning and Induction Heads**](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) · Olsson et al.<br>
+Trace the pattern `A B … A → B`. The token matching the current one and the token worth copying are one position apart. Follow the role of the previous-token head in closing that gap.
 
-[**Mechanical Watch**](https://ciechanow.ski/mechanical-watch/)<br>
-Another one by Ciechanowski. Find the tiny mechanism that lets the gears advance one tooth at a time.
+[**How to use and interpret activation patching**](https://arxiv.org/abs/2404.15255) · Heimersheim & Nanda<br>
+Read the discussion of denoising and noising before looking at [the four swaps](notes/values.md). Restoring an answer in a failing run and destroying it in a working run ask different questions.
 
-[**17776**](https://www.sbnation.com/a/17776-football)<br>
-A story by Jon Bois about American football in the distant future. Give the opening calendar a minute. Avoid the synopsis.
+## Which information survives compression?
 
-## Change one rule
+[**ColBERT**](https://arxiv.org/abs/2004.12832) · Khattab & Zaharia<br>
+Work through MaxSim for a two-token query. Each query token gets its own best match in a passage. Duplicate one passage vector ten times. The maximum stays fixed. Compare that with the effect of repeated values in a [weighted sum](notes/values.md).
 
-[**Introduction to A\***](https://www.redblobgames.com/pathfinding/a-star/introduction.html)<br>
-Move the destination on Amit Patel’s grid. Add a wall near the finish and watch how much of the map the search visits.
+[**SAM 2**](https://arxiv.org/abs/2408.00714) · Ravi et al.<br>
+Follow a user correction through the memory encoder and into a later frame. Check which prompted frames remain available when recent unprompted frames have already left the memory bank.
 
-[**The Evolution of Trust**](https://ncase.me/trust/)<br>
-Play a few rounds of Nicky Case’s game. Then change how often the players misunderstand one another.
+## Where does inference time go?
 
-[**How to Use t-SNE Effectively**](https://distill.pub/2016/misread-tsne/)<br>
-Pick two clouds of points. Change the perplexity and see how easily you can tell yourself a different story about the same data.
+[**FlashAttention**](https://arxiv.org/abs/2205.14135) · Dao et al.<br>
+Find the running maximum and normalizer in the tiled softmax. They explain how the kernel can move on to the next block without writing the entire attention matrix to GPU memory.
 
-[**Map Projection Transitions**](https://www.jasondavies.com/maps/transition/)<br>
-Watch Greenland while Jason Davies’s map changes shape. Then watch the equator.
+[**PagedAttention**](https://arxiv.org/abs/2309.06180) · Kwon et al.<br>
+Follow two continuations of one prompt. Mark which key/value blocks can be shared and the first block that needs a private copy. The partially filled last block is the interesting one.
 
----
+[**Fast Inference from Transformers via Speculative Decoding**](https://arxiv.org/abs/2211.17192) · Leviathan et al.<br>
+Stop at the first rejected draft token. Sampling straight from the target distribution here is tempting. Write out a two-token vocabulary and check why the algorithm samples from a residual distribution instead.
 
-[Back to the lab](lab/README.md)
+<details>
+<summary>Work through one rejection</summary>
+
+Suppose the draft model gives A a probability of 0.8 and B a probability of 0.2. The target wants 0.5 for each.
+
+Accept an A with probability 0.5 / 0.8 and accept every B. The accepted drafts already provide 0.5 of the total mass for A and 0.2 for B. All 0.3 of the rejected mass must go to B. Drawing again from the target would give A an extra 0.15 and produce a biased 65/35 split.
+
+</details>

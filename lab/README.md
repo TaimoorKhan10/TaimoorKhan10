@@ -1,98 +1,53 @@
-[Taimoor Khan](https://github.com/TaimoorKhan10)  /  **Lab** · [Notes](../NOTES.md) · [Bookshelf](../BOOKSHELF.md) · [Internet finds](../FINDS.md)
+[Taimoor Khan](https://github.com/TaimoorKhan10)  /  **Lab** · [Research notes](../NOTES.md) · [Bookshelf](../BOOKSHELF.md) · [The Index](../FINDS.md)
 
-# What the camera missed
+# When a stale value outvotes its correction
 
-Three experiments in computer vision. Make a call before opening each answer.
+[Run in Colab](https://colab.research.google.com/github/TaimoorKhan10/TaimoorKhan10/blob/main/lab/experiments.ipynb) · [View notebook](experiments.ipynb) · [Methods](METHODS.md) · [Results](results)
 
-[Change the settings in Colab](https://colab.research.google.com/github/TaimoorKhan10/TaimoorKhan10/blob/main/lab/experiments.ipynb) · [View the notebook](experiments.ipynb)
+Give a model eight key–value pairs. Ask for the most recent value of one key. Here are two runs of the same model, with the four unrelated entries left out.
 
-## Where did number 7 go?
+| Earlier writes to key 3 | Last write | Model’s answer |
+| --- | --- | --- |
+| 1, 10, 15 | 7 | **7** |
+| 1, 1, 1 | 7 | **1** |
 
-Two teammates run from left to right. The feed cuts out. When the picture returns, you can see both players but you can’t read their shirts. The dots mark their positions.
+Only two tokens changed. The surprising part is that the model put *more* attention on the correction in the second run. Its weight rose from 44.1% to 46.5%. [Follow the prediction through the last layer →](../notes/values.md)
 
-![Number 7 starts above 11. The two paths converge, disappear behind a gap and separate toward A above and B below.](pitch.svg)
+## How often does it happen?
 
-**Which player is number 7 now?**
+Eight small attention models learned to answer ordinary lookups and to handle a single overwrite. At test time, each model saw the same 1,280 pairs of histories. Each pair kept the keys, the question, the positions and the answer fixed.
 
-<details>
-<summary><b>A · The player at the top</b></summary>
+With three different old values, accuracy was **98.4%**. With three copies of one old value, it fell to **41.3%**. Of the 6,007 mistakes on the repeated histories, 6,006 returned the obsolete value.
 
-That works if both players bend their runs. The gold line follows number 7.
+All eight seeds lost accuracy. The best seed on repeated histories scored 53.8%. The worst seed on distinct histories still scored 94.5%.
 
-![Both players curve back toward their original sides.](cut.svg)
+## What if the model sees repetition during training?
 
-A tracker that pairs each player with the closest position after the gap would choose this version. Try B as well.
+The next test keeps the correction in slot eight and varies the number of identical writes immediately before it. The second group of models trained with up to three copies of an old value. Both groups saw the same number of examples.
 
-</details>
+![At one old write both groups exceed 97% accuracy. At seven, the single-overwrite group scores 1.0% and the group trained with copies scores 93.7%.](stress.svg)
 
-<details>
-<summary><b>B · The player at the bottom</b></summary>
+Why does the red line read 43.9% at three copies? The chart fixes the answer at the end. The 41.3% above averages over five possible answer positions.
 
-That works if both players keep their heading. Their paths cross. They can pass through the intersection at slightly different times.
+**A control.** Give the repeated writes a different key and keep every value in place. The single-overwrite models scored 100% at all seven repetition counts. Repetition alone was harmless in this test.
 
-![Number 7 keeps the same heading and reaches B.](cross.svg)
+**Spacing matters too.** With the correction still in slot eight, three identical writes in slots 1, 2 and 3 gave 97.8% accuracy. Moving the repeated pattern to slots 5, 6 and 7 gave 43.9%. The [placement sweep](results/trials.csv) covers all 35 triples. Different triples can also change which old value is repeated.
 
-A tracker that extends the incoming lines would choose this version. Every visible dot is also consistent with A.
+## What did the extra training cost?
 
-</details>
+| Training data | One write | One overwrite | Three different old values | Three identical old values |
+| --- | ---: | ---: | ---: | ---: |
+| Unique keys | 99.92% | 26.63% | 27.26% | 13.82% |
+| Unique keys, matched answer positions | 100% | 27.26% | 29.60% | 9.20% |
+| Single overwrites included | 100% | 99.96% | **98.40%** | 41.34% |
+| Repeated writes included | 99.82% | 98.34% | 91.71% | **96.71%** |
 
-<details>
-<summary><b>What would settle it?</b></summary>
+The second row controls for how often the correct answer appears late. Matching that frequency barely helped with one overwrite. Training on repeated writes helped substantially with copies, but accuracy on three *different* old values fell by 6.69 points.
 
-A single clear frame of a shirt number after the gap. A sharper estimate of the two positions alone still leaves two possible assignments.
+One tempting shortcut is to bias the model toward newer records after training. [That works until you need an old record that is still correct.](../notes/recency.md)
 
-In a tracking test, try scoring location and identity separately. A system can locate both players perfectly and credit the wrong teammate with the assist.
+## A test worth keeping
 
-[Work through the two matching rules](../notes/identity.md)
+For a system that stores revisions, try three histories side by side. Repeat an obsolete value, vary the obsolete values, then assign the repeats to a different key. Keep the final answer fixed. Record which wrong answer comes back. That last check distinguishes a stale read from an unrelated error.
 
-</details>
-
-## Which way is the wheel turning?
-
-A camera takes ten pictures a second. There’s one orange mark on a wheel turning at a constant speed. Assume a very short exposure.
-
-![The mark moves from twelve o’clock to half past ten, nine, half past seven and six over five frames.](film.svg)
-
-**Could the wheel be turning clockwise?**
-
-<details>
-<summary><b>Compare the two wheels</b></summary>
-
-Yes. The left wheel moves 45° counterclockwise per frame. The right one moves 315° clockwise. Watch the marks when the middle light is brightest. Playback is slowed down ten times.
-
-![The left wheel turns counterclockwise once while the right makes seven clockwise turns. The marks line up at every sample.](rotors.svg)
-
-A camera only sees the angle left over after complete turns. At ten frames per second, −1.25 and +8.75 turns per second give exactly the same pictures. This is **temporal aliasing**.
-
-Take one extra picture at 50 ms. Now the marks are 180° apart. One well-timed observation separates the two explanations.
-
-</details>
-
-## Pass or shoot?
-
-A coach sends two different instructions. Each image is 132 × 44 pixels, shown enlarged and stretched horizontally so the texture is easy to see. Look for the letters in the horizontal stripes.
-
-![Two black and white patterns. Horizontal stripes spell PASS in A and SHOOT in B.](signals.svg)
-
-The camera makes a thumbnail by averaging each non-overlapping 4 × 4 square into one pixel. The grid starts in the top left corner.
-
-**Could a model tell the two thumbnails apart?**
-
-<details>
-<summary><b>See exactly what reaches the model</b></summary>
-
-![Two identical uniform gray thumbnails.](pooled.svg)
-
-Each square has eight white pixels and eight black ones. Turning the stripes through 90° changes the letter but preserves the average. All 363 output pixels have the same value in both images.
-
-No classifier given only those thumbnails can distinguish the two inputs. With equally likely instructions, the best possible accuracy over a balanced set is 50%. Change the block size to 2 in the [notebook](experiments.ipynb) and the letters return.
-
-**Try moving the grid instead.** Keep the 4 × 4 blocks, shift the grid one pixel diagonally and wrap the edges. Now **154 of 363** pixels differ. The only thing that changed was where the first block started.
-
-</details>
-
----
-
-[Rebuild the diagrams](plates.py) with `python lab/plates.py` from the repository root. The figures use synthetic data and the Python standard library. [Check the arithmetic](test_plates.py) with `python -m unittest discover -s lab`. The optional notebook uses NumPy and Matplotlib. Running it in Colab may require a Google account.
-
-[More things to play with](../FINDS.md)
+These results come from 32 purpose-trained, 7,714-parameter models on synthetic sequences of 17 tokens. They say nothing directly about the failure rate of a deployed assistant. The [methods and code](METHODS.md) give the exact training distributions, interventions and limits.

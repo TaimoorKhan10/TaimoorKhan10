@@ -1,10 +1,10 @@
-[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · [Notes](NOTES.md) · **Bookshelf** · [Internet finds](FINDS.md)
+[Taimoor Khan](https://github.com/TaimoorKhan10)  /  [Lab](lab/README.md) · [Research notes](NOTES.md) · **Bookshelf** · [The Index](FINDS.md)
 
 # Bookshelf
 
 Six books in three pairs. Each pair comes with something to try.
 
-![Reading pairs. Fitzpatrick and Waldrop, Shiffman and MacKay, Gallwey and Tufte.](shelf.svg)
+![Reading pairs. Fitzpatrick and Waldrop, Shiffman and MacKay, Szeliski and Tufte.](shelf.svg)
 
 ## A week and a lifetime
 
@@ -16,8 +16,6 @@ Ask somebody about a problem they had last Thursday. Then think about J. C. R. L
 There’s a useful tension here for a founder. People can describe yesterday’s frustrations in extraordinary detail. How much of tomorrow’s product should you expect them to imagine?
 
 **Try it.** Pick a tool you use every day. Write down the last thing you did with it. Now describe the same task to someone who has never seen the tool, without naming any of its features.
-
-[Related note · The second time someone uses your product](notes/second-use.md)
 
 ## A coin and a pencil
 
@@ -35,15 +33,17 @@ Flip a fair coin ten times. Move one step left for heads and one right for tails
 
 There are 1,024 possible walks. To finish at home, exactly five of the ten steps must go left. There are 252 ways to choose those five positions.
 
-A precise GPS reading of the endpoint still leaves 252 possible histories. That’s the same problem facing the tracker in [the football experiment](lab/README.md).
+Even with the endpoint known exactly, naming the path still takes about eight bits of information on average. The arithmetic is `log₂(252) ≈ 7.98` because all 252 return paths are equally likely.
 
 </details>
 
-## Watching the ball
+## The missing pixels
 
-[**The Inner Game of Tennis**](https://www.penguinrandomhouse.com/books/57757/the-inner-game-of-tennis-50th-anniversary-edition-by-w-timothy-gallwey/9780593732038/) · W. Timothy Gallwey<br>
+[**Computer Vision: Algorithms and Applications**](https://szeliski.org/Book/) · Richard Szeliski<br>
 [**The Visual Display of Quantitative Information**](https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/) · Edward R. Tufte
 
-One way to watch a football match is to follow the ball. Another is to pick one midfielder and refuse to look away. The second view makes a lot of apparently uneventful running quite interesting.
+Film a hand passing in front of a patterned wall. Pause on two consecutive frames. A strip of wall has just come into view. Where was that strip in the first frame?
 
-**Try it.** Draw a dot for every place that player receives a pass in ten minutes. Watch again and mark the runs where nobody passed to them. Which picture would you show a coach?
+Read Szeliski on optical flow, then look at the dense field of arrows a flow estimator produces. An arrow can look perfectly convincing even where the earlier frame has no visible match.
+
+**Try it.** Sketch the backward flow twice. In the second drawing, leave the newly visible strip blank and give the blank space a key. Which version would you trust to explain a tracking error?
